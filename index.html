@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LAMAN INDIVIDU GURU</title>
+<title>Laman PdP Individu Guru</title>
 <meta name="claude:search" content="Laman PdP individu guru dalam Bahasa Melayu dengan karusel kad kaca 3D. Guru membuka pautan DSKP, RPT, RPH, jadual, senarai kelas, hasil kerja, pentaksiran dan analisis.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +30,14 @@ main{position:relative;z-index:1}
 .dd{position:absolute;left:16px;width:250px;z-index:40;padding:8px;border-radius:18px;background:#fff;color:#14213d;box-shadow:0 18px 40px #0007}
 .dd a{display:block;padding:11px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}.dd a:hover{background:#eceaf6}
 .dd p{font-size:.8rem;padding:4px 12px}
+@media(max-width:480px){main{padding:12px}h1{font-size:1.15rem}nav button{padding:11px 15px}.panel{padding:18px}}
+@media(min-width:900px){main{max-width:1120px;padding:28px 32px;display:grid;grid-template-columns:1.2fr 1fr;column-gap:28px;align-items:center}
+header,nav,footer{grid-column:1/-1}nav{flex-wrap:wrap;overflow:visible}h1{font-size:1.9rem}
+#stage{height:480px;overflow:hidden}.card{width:340px;height:440px;margin-left:-170px}.panel{margin:0;padding:32px}}
+.card{will-change:transform,opacity;backface-visibility:hidden;contain:layout paint;transition:transform .42s cubic-bezier(.22,.8,.28,1),opacity .42s}
+.drag .card{transition:none}
+body:has(.drag) .fx span{animation-play-state:paused}
+@media(max-width:899px){.card{box-shadow:0 8px 18px #0005}.art{filter:none}nav button{backdrop-filter:none}.fx span:nth-child(n+11){display:none}}
 .art{position:absolute;right:14px;bottom:52px;width:66%;filter:drop-shadow(0 8px 8px #0005);pointer-events:none}
 .profil h2{left:0;width:100%;text-align:center;top:58px;font-size:1.6rem}
 .profil .guru{right:9%;width:82%;height:76%;z-index:1}
@@ -49,7 +57,7 @@ footer .logo{width:34px;height:40px;font-size:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <main>
-<header><div class="logo">LOGO</div><div><h1>LAMAN INDIVIDU GURU</h1><p id="nick"></p></div></header>
+<header><div class="logo">LOGO</div><div><h1>Laman PdP Individu Guru</h1><p id="nick"></p></div></header>
 <nav role="tablist" aria-label="Bahagian"></nav>
 <div id="stage" tabindex="0" aria-label="Karusel. Seret atau guna kekunci anak panah"></div>
 <section class="panel" aria-live="polite"></section>
@@ -106,7 +114,7 @@ const cards=[...stage.children],tabs=[...nav.children];
 let a=0,x0=null,moved=0;
 function place(p){cards.forEach((e,i)=>{const d=i-p,k=Math.abs(d);
  e.style.transform=`translateX(${d*68}%) translateZ(${-k*170}px) rotateY(${Math.max(-1,Math.min(1,d))*-34}deg)`;
- e.style.opacity=k>2.3?0:1-k*.25;e.style.zIndex=20-Math.round(k)})}
+ e.style.visibility=k>2.3?"hidden":"visible";e.style.opacity=k>2.3?0:1-k*.25;e.style.zIndex=20-Math.round(k)})}
 function go(i){a=Math.max(0,Math.min(S.length-1,i));place(a);
  const[id,n,c,t]=S[a];document.body.style.setProperty("--c",c);
  tabs.forEach((b,j)=>b.setAttribute("aria-selected",j==a));
@@ -118,11 +126,12 @@ function go(i){a=Math.max(0,Math.min(S.length-1,i));place(a);
 }
 tabs.forEach((b,i)=>b.onclick=()=>go(i));
 const step=()=>cards[0].offsetWidth*.68;
-stage.onpointerdown=e=>{x0=e.clientX;moved=0;stage.setPointerCapture(e.pointerId);stage.classList.add("drag")};
-stage.onpointermove=e=>{if(x0===null)return;moved=e.clientX-x0;place(a-moved/step())};
+stage.onpointerdown=e=>{x0=e.clientX;t0=e.timeStamp;moved=0;stage.setPointerCapture(e.pointerId);stage.classList.add("drag")};
+let raf=0,t0=0;
+stage.onpointermove=e=>{if(x0===null)return;moved=e.clientX-x0;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(x0!==null)place(a-moved/step())})};
 stage.onpointerup=e=>{if(x0===null)return;x0=null;stage.classList.remove("drag");
  if(Math.abs(moved)<6){const h=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");go(h?cards.indexOf(h):a)}
- else{let n=Math.round(moved/step());if(!n&&Math.abs(moved)>40)n=Math.sign(moved);go(a-n)}};
+ else{let n=Math.round(moved/step());if(!n&&(Math.abs(moved)>40||(Math.abs(moved)>15&&Math.abs(moved)/(e.timeStamp-t0)>.3)))n=Math.sign(moved);go(a-n)}};
 stage.onpointercancel=()=>{x0=null;stage.classList.remove("drag");go(a)};
 stage.onkeydown=e=>{if(e.key=="ArrowRight")go(a+1);if(e.key=="ArrowLeft")go(a-1)};
 $("#nick").textContent=`Cikgu ${G.panggilan}`;
@@ -138,7 +147,8 @@ DD.forEach(([n,u])=>{const l=document.createElement("a");l.textContent=n;l.href=
 if(/^https:\/\//.test(u)){l.href=u;l.target="_blank";l.rel="noopener noreferrer"}else l.onclick=e=>{e.preventDefault();msg.textContent=n+": pautan belum diisi."};dd.append(l)});
 const msg=document.createElement("p");msg.setAttribute("role","status");dd.append(msg);
 const pt=tabs[S.findIndex(s=>s[0]=="panitia")];let tm;
-const buka=()=>{clearTimeout(tm);dd.hidden=false},tutup=()=>{tm=setTimeout(()=>{dd.hidden=true;msg.textContent=""},350)};
+const letak=()=>{dd.style.top=pt.offsetTop+pt.offsetHeight+4+"px";dd.style.left=Math.max(12,Math.min(pt.offsetLeft-nav.scrollLeft,dd.parentElement.clientWidth-262))+"px"};
+const buka=()=>{clearTimeout(tm);dd.hidden=false;letak();setTimeout(letak,400)},tutup=()=>{tm=setTimeout(()=>{dd.hidden=true;msg.textContent=""},350)};
 pt.setAttribute("aria-haspopup","true");pt.textContent+=" ▾";
 [pt,dd].forEach(e=>{e.addEventListener("pointerenter",v=>{if(v.pointerType=="mouse")buka()});e.addEventListener("pointerleave",v=>{if(v.pointerType=="mouse")tutup()})});
 pt.addEventListener("click",buka);
