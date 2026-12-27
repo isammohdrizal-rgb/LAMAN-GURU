@@ -41,6 +41,10 @@ body:has(.drag) .fx span{animation-play-state:paused}
 body{background-image:none;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0 0 -120px;background:radial-gradient(circle at 50% 0,#ffffff33,transparent 55%),linear-gradient(#0000,#0008);pointer-events:none;z-index:0}
 main{width:100%;margin:auto}
+html,body{overflow-x:hidden;width:100%}
+main{min-width:0}
+#stage{overflow:hidden;contain:paint}
+@media(max-width:899px){#stage{margin:0 -12px}}
 .art{position:absolute;right:14px;bottom:52px;width:66%;filter:drop-shadow(0 8px 8px #0005);pointer-events:none}
 .profil h2{left:0;width:100%;text-align:center;top:58px;font-size:1.6rem}
 .profil .guru{right:9%;width:82%;height:76%;z-index:1}
